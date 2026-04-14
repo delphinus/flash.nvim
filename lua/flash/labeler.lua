@@ -164,6 +164,12 @@ function M:skip(win, labels)
     return {}
   end
 
+  -- skip label filtering for long patterns (e.g. migemo) to avoid
+  -- expensive searchpos calls with complex regex
+  if #pattern > 100 then
+    return labels
+  end
+
   -- skip all labels if the pattern is invalid
   local ok = pcall(vim.regex, pattern)
   if not ok then
